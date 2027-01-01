@@ -24,6 +24,11 @@ contract LuckyNumber {
         luckyNumber = _luckyNumber;
     }
 
+    function withdraw() external onlyOwner {
+        (bool ok,) = owner.call{value: address(this).balance}("");
+        require(ok);
+    }
+
     modifier onlyOwner() {
         require(msg.sender == owner);
         _;

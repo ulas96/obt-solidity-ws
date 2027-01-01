@@ -34,6 +34,34 @@ contract LuckyNumberTest is Test {
         c.setLuckyNumber{value: 0.5 ether}(9);
     }
 
+    function test_OwnableWithdraw() public {
+        address bob = makeAddr("bob");
+        vm.prank(bob);
+        Ownable c = new Ownable(1 ether);
+        hoax(alice, 1 ether);
+        c.setLuckyNumber{value: 1 ether}(8);
+
+        vm.prank(alice);
+        vm.expectRevert();
+        c.withdraw();
+
+        vm.prank(bob);
+        c.withdraw();
+        assertEq(bob.balance, 1 ether);
+        assertEq(address(c).balance, 0);
+    }
+
+    function test_OwnableWithdrawRevertsIfTransferFails() public {
+        // This test contract is the owner and has no receive(), so it rejects ETH.
+        Ownable c = new Ownable(1 ether);
+        hoax(alice, 1 ether);
+        c.setLuckyNumber{value: 1 ether}(8);
+
+        vm.expectRevert();
+        c.withdraw();
+        assertEq(address(c).balance, 1 ether);
+    }
+
     function test_Mapping() public {
         Mapping c = new Mapping();
         vm.prank(alice);
