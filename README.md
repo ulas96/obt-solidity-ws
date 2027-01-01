@@ -75,6 +75,8 @@ forge fmt
 
 The script deploys the simple contract. To deploy another one, change the import in
 [`script/Deploy.s.sol`](script/Deploy.s.sol).
+`LuckyNumberOwnable.sol` also needs a minimum payment, so change `new LuckyNumber()` to
+something like `new LuckyNumber(0.01 ether)`.
 
 ## Learn more
 
